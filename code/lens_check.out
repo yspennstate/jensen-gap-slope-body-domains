@@ -1,0 +1,3 @@
+(1) Pi_K(x+-) = [1.0, 1.0], [-1.0, -1.0]; residuals cancel: [0.0, 0.0]; J = 4.000000000000
+(2) branches at r+ = [3.0, 3.000244141, -2.999755859]; f(x+) = 4.000244140625; 4 + delta = 4.000244140625; H(0) = 0.0, so f(0) = 0; gap = 4.000244140625 (f(x-) = f(x+) by symmetry)
+(3) 401 x 41 grid of P: certified by candidate {'support': 12649, '+z': 1774, '-z': 1774}, as ties 244 (largest segment residual 1.6e-11); uncertified 0

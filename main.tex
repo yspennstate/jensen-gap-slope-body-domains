@@ -1,0 +1,854 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Adm}{\mathcal{A}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Lip}{Lip}
+\setlength{\emergencystretch}{2.5em}
+
+\title[A domain test for the sharp Jensen gap]{A domain test for the sharp Jensen gap of semiconcave functions
+with bounded slopes}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\date{}
+\subjclass[2020]{26B25, 52A20, 52A40, 49J52}
+\keywords{Jensen gap, semiconcave function, support function, nearest-point projection, body of constant width}
+
+\begin{document}
+
+\begin{abstract}
+For a convex body $K$, consider functions $f$ with $f-\tfrac12|x|^2$ concave and with slopes bounded by the
+support function $h_K$, and the largest Jensen gap $\int f\,d\mu-f(p)$ of a probability measure $\mu$ with mean
+$p$. On the whole space this largest gap is $(V-m)/2$, where $V$ is the variance of $\mu$ and $m$ its least mean
+squared distance to a translate of $K$. We show that for strictly convex $K$, restricting $f$ to a compact convex
+domain $P$ leaves the value unchanged exactly when the nearest points of the fitted translate to the support of
+$\mu$ lie in $P$, and that this test fails to be necessary whenever the boundary of $K$ contains a segment. The
+bodies for which no domain changes the value are the bodies of constant width in the plane and the Euclidean
+balls in higher dimensions; otherwise a measure with three atoms, or two when $K$ does not have constant width,
+shows the change.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Throughout, $d\ge1$, the space $\R^d$ carries the Euclidean inner product $x\cdot y$ and norm $|x|$, and
+$Q(x)=|x|^2/2$. A \emph{convex body} is a compact convex set with nonempty interior. For a convex body $K$ the
+\emph{support function} is $h_K(r)=\max_{k\in K}k\cdot r$, and for a closed convex set $S$ we write $\Pi_S$ for
+the nearest-point projection onto $S$ and $\dist(x,S)=|x-\Pi_Sx|$.
+
+\begin{definition}\label{def:admissible}
+Let $K$ be a convex body and $P\subseteq\R^d$ a convex set. A function $f\colon P\to\R$ is \emph{admissible}, and
+we write $f\in\Adm_K(P)$, if
+\begin{equation}\label{eq:admissible}
+f-Q \text{ is concave on } P \qquad\text{and}\qquad f(y)-f(x)\le h_K(y-x)\quad\text{for all }x,y\in P.
+\end{equation}
+\end{definition}
+
+The first condition says that $f$ is semiconcave with modulus one; the second says that the slopes of $f$ in
+every direction are bounded by those of the linear functions $k\cdot x$ with $k\in K$. For a differentiable $f$ on
+an open convex set the second condition holds exactly when $\nabla f$ takes values in $K$, since
+$f(y)-f(x)=\int_0^1\nabla f(x+t(y-x))\cdot(y-x)\,dt$.
+
+Let $\mu$ be a Borel probability measure on $\R^d$ with compact support $\supp\mu$, mean $p=\int x\,d\mu$ and
+variance $V=\int|x-p|^2\,d\mu$. For a compact convex set $P\supseteq\supp\mu$ (so that $p\in P$) we study the sharp
+constant
+\begin{equation}\label{eq:JP}
+J_P(\mu)=\sup_{f\in\Adm_K(P)}\Bigl(\int f\,d\mu-f(p)\Bigr),
+\end{equation}
+and we write $J(\mu)$ for the same supremum over $\Adm_K(\R^d)$. Restricting a function on $\R^d$ to $P$
+preserves~\eqref{eq:admissible}, so $J_P(\mu)\ge J(\mu)$. Concavity of $f-Q$ gives $J_P(\mu)\le V/2$ by Jensen's
+inequality (Lemma~\ref{lem:basic}). The question is how much the domain matters: when does a smaller domain, which
+imposes the two conditions on fewer pairs of points, allow a larger gap?
+
+The whole-space value is explicit. Let
+\begin{equation}\label{eq:Phi}
+\Phi_\mu(c)=\int\dist(x,c+K)^2\,d\mu(x),\qquad c\in\R^d,
+\end{equation}
+be the mean squared distance from $\mu$ to the translate $c+K$. A minimiser $c$ of $\Phi_\mu$ is a
+\emph{fitted translate}, and for $x\in\R^d$ we call $z(x)=\Pi_{c+K}x$ the \emph{fitted point} of $x$.
+
+\begin{theoremA}
+The function $\Phi_\mu$ attains its minimum, and
+\begin{equation}\label{eq:whole}
+J(\mu)=\tfrac12\Bigl(V-\min_{c\in\R^d}\Phi_\mu(c)\Bigr).
+\end{equation}
+For every fitted translate $c$ the supremum is attained by
+\begin{equation}\label{eq:f0}
+f_c(x)=Q(x-c)-\tfrac12\dist(x,c+K)^2=\max_{k\in K}\bigl(k\cdot(x-c)-Q(k)\bigr).
+\end{equation}
+On $\supp\mu$ the fitted points do not depend on the choice of fitted translate, and their $\mu$-mean is $p$. If $P$
+is compact and convex, $P\supseteq\supp\mu$, and $z(x)\in P$ for every $x\in\supp\mu$, then $J_P(\mu)=J(\mu)$.
+\end{theoremA}
+
+The sufficient condition in Theorem~A is a test that can be run point by point. Our first main result says that it
+is also necessary as soon as $K$ is strictly convex, that is, as soon as its boundary contains no segment.
+
+\begin{theoremB}
+Let $K$ be a strictly convex body, $P$ a compact convex set and $\mu$ a Borel probability measure on $P$. Then
+$J_P(\mu)=J(\mu)$ if and only if $z(x)\in P$ for every $x\in\supp\mu$.
+\end{theoremB}
+
+No smoothness or curvature bound on the boundary of $K$ is assumed; the body of Example~\ref{ex:lens} has two corners.
+For a measure with finitely many atoms $x_1,\dots,x_N$ the test consists of one fit of a translate, a convex
+minimisation in $d$ variables, followed by the $N$ membership tests $z(x_i)\in P$. When some $z(x_i)$ lies outside
+$P$, the proof produces an explicit admissible function with a strictly larger gap.
+
+Strict convexity cannot be dropped. Proposition~\ref{prop:flat} shows that whenever the boundary of $K$ contains a
+segment there are three points, weights and a polytope $P$ such that the fitted point of one of the points lies
+outside $P$ while $J_P(\mu)=J(\mu)$; Example~\ref{ex:square} carries this out for the square $[-1,1]^2$, where
+both values are $9/4$. Hence the test of Theorem~B characterises equality for every pair $(P,\mu)$ exactly when $K$
+is strictly convex (Corollary~\ref{cor:exact}).
+
+The second main result determines the bodies for which the domain never matters. The \emph{width} of $K$ in the
+direction of a unit vector $u$ is $w_K(u)=h_K(u)+h_K(-u)$, and $K$ has \emph{constant width} if $w_K$ is constant.
+
+\begin{theoremC}
+Let $K\subseteq\R^d$ be a convex body. The equality $J_P(\mu)=J(\mu)$ holds for every compact convex set $P$ and every
+Borel probability measure $\mu$ on $P$ if and only if
+\begin{enumerate}
+\item[(i)] $d\le2$ and $K$ has constant width, or
+\item[(ii)] $d\ge3$ and $K$ is a Euclidean ball.
+\end{enumerate}
+When the equality fails for some $(P,\mu)$, it fails for a polytope $P$ with nonempty interior and a measure $\mu$
+with at most three atoms. If $K$ does not have constant width, two atoms suffice. If $K$ has constant width, the
+equality holds for every measure with at most two atoms and every $P$.
+\end{theoremC}
+
+In dimension one every convex body is an interval and has constant width, so the domain never matters. In the plane
+the Reuleaux triangle is an example of a body that is not a disk for which the domain never matters, and in
+$\R^3$ every body of constant width other than a ball fails, but only with three or more atoms.
+
+\subsection*{An example}
+Let $K$ be the closed ball of radius $L$ about the origin, so that the admissible functions on $\R^d$ are the
+functions with $Q-f$ convex and $|\nabla f|\le L$. For the translate $c=0$ the extremal function~\eqref{eq:f0} is
+\[
+f_0(x)=\begin{cases}\tfrac12|x|^2,&|x|\le L,\\ L|x|-\tfrac12L^2,&|x|\ge L,\end{cases}
+\]
+the function used by Huber~\cite{Huber1964} in robust estimation: it follows $Q$ as long as its slope is below $L$
+and continues linearly with slope $L$ after that. If $0$ is a fitted translate, the gap of $f_0$ is
+$\tfrac12V$ minus half the mean squared distance from $\mu$ to the ball. Thus $\tfrac12V$, the gap of $Q$ itself,
+is reduced by the part of the spread of $\mu$ that a slope bounded by $L$ cannot follow, and Theorem~A says that the
+best placement of the ball is the one that leaves the least of $\mu$ outside it in this mean squared sense. A ball
+satisfies the condition of Theorem~C in every dimension, so no choice of domain changes this value.
+
+\subsection*{Related work}
+The bound $J_P(\mu)\le V/2$ uses only the curvature condition. For functions of one variable it has many
+refinements, in which the variance is multiplied by bounds on a second difference quotient of $f$; see Liao and
+Berg~\cite{LiaoBerg2019} and the references there. In the present problem the slope condition lowers the value from
+$V/2$ by the term $\tfrac12\min\Phi_\mu$ of Theorem~A.
+
+On the whole space, the admissible functions are the functions $f$ with $Q-f$ convex and $\nabla f\in K$, and
+formula~\eqref{eq:f0} exhibits the extremal one as a maximum of quadratics. An extension of $f\in\Adm_K(P)$ to a
+function in $\Adm_K(\R^d)$ has the same gap, so if every admissible function on $P$ extended we would have
+$J_P(\mu)\le J(\mu)$. The strict inequality $J_P(\mu)>J(\mu)$ can therefore only occur when some $f\in\Adm_K(P)$ has no
+extension in $\Adm_K(\R^d)$. Theorems~B and~C therefore say when the failure of extension for this class is seen by the sharp
+Jensen constant.
+
+Extension problems of this kind are well studied when the constraint is a bound on the Lipschitz constant of the
+gradient. Azagra and Mudarra~\cite[Theorems~1.3 and~1.4]{AzagraMudarra2017} proved that a function $f$ and a vector field $G$ on an
+arbitrary subset $E$ of a Hilbert space are the values and gradients on $E$ of a convex function $F$ of class
+$C^{1,1}$ with $\Lip(\nabla F)\le M$ if and only if
+\[
+f(x)\ge f(y)+G(y)\cdot(x-y)+\tfrac1{2M}|G(x)-G(y)|^2\qquad\text{for all }x,y\in E,
+\]
+and Daniilidis, Haddou, Le Gruyer and Ley~\cite{DHLL2018} gave explicit formulas for such extensions. For finitely
+many points, Taylor, Hendrickx and Glineur~\cite{TaylorHendrickxGlineur2017} found the interpolation conditions for
+smooth strongly convex functions and used them to compute the exact worst case of first-order methods; in a second
+paper~\cite[Theorem~3.5]{TaylorHendrickxGlineur2017b} they gave the conditions for convex $L$-smooth functions whose
+gradients have norm at most $M$, that is, take values in a ball. In all these results the functions are convex and
+the condition is checked on pairs of points. Our class combines a one-sided curvature bound, concavity of $f-Q$, with
+the constraint that the gradient take values in a general convex body $K$; it contains functions that are not
+convex, and none of the criteria above applies to it. The results below do not decide which
+admissible functions on $P$ extend. They decide when the domain changes the sharp constant, and for strictly convex
+$K$ the answer depends on $\mu$ only through its fitted points: it changes exactly when one of them leaves $P$. For bodies of
+constant width see the monograph of Martini, Montejano and Oliveros~\cite{MMO2019}.
+
+\subsection*{Organisation}
+Section~\ref{sec:prelim} collects the facts from convex analysis that we use. Section~\ref{sec:whole} proves
+Theorem~A, Section~\ref{sec:strict} proves Theorem~B, and Section~\ref{sec:flat} treats bodies whose boundary
+contains a segment. Section~\ref{sec:classification} proves Theorem~C, and Section~\ref{sec:lens} gives an explicit
+witness for a body with corners. A table of symbols is in Appendix~\ref{app:symbols}, before the references.
+
+\section{Preliminaries}\label{sec:prelim}
+
+We use the following standard facts; see Rockafellar~\cite{Rockafellar1970}, Hiriart-Urruty and
+Lemar\'echal~\cite{HUL2001}, Bauschke and Combettes~\cite{BauschkeCombettes2017} and Schneider~\cite{Schneider2014}.
+For a convex body $K$ and a vector $r$ let
+\[
+F_K(r)=\{k\in K: k\cdot r=h_K(r)\}
+\]
+be the set of points of $K$ at which the linear function $k\mapsto k\cdot r$ is largest; $F_K(0)=K$, and
+$F_K(tr)=F_K(r)$ for $t>0$. For $r\ne0$ this is the \emph{exposed face} of $K$ with outer normal $r$.
+
+\begin{enumerate}
+\item[(F1)] \emph{Projection.} For a nonempty closed convex set $S$ and $x\in\R^d$ the nearest point $\Pi_Sx$ exists,
+is unique, and is characterised by $(x-\Pi_Sx)\cdot(y-\Pi_Sx)\le0$ for all $y\in S$. Equivalently, $\Pi_Sx\in
+F_S(x-\Pi_Sx)$, so that $h_S(x-\Pi_Sx)=\Pi_Sx\cdot(x-\Pi_Sx)$. The map $\Pi_S$ is $1$-Lipschitz. The function
+$\tfrac12\dist(\cdot,S)^2$ is convex and continuously differentiable with gradient $x-\Pi_Sx$.
+\item[(F2)] \emph{Support functions.} $h_K$ is convex, positively homogeneous and finite, and its subdifferential at $r$
+is $F_K(r)$. In particular $h_K$ is differentiable at $r\ne0$ exactly when $F_K(r)$ is a single point, which is then
+its gradient.
+\item[(F3)] \emph{Maxima.} If $g_1,g_2\colon\R^d\to\R$ are convex and $g=\max\{g_1,g_2\}$, then $\partial g(r)$ is the
+convex hull of the union of $\partial g_i(r)$ over the indices $i$ with $g_i(r)=g(r)$.
+\item[(F4)] \emph{Conjugates of strongly convex functions.} Let $H\colon\R^d\to\R$ be such that $H-\sigma Q$ is
+convex for some $\sigma>0$, and let $H^*(x)=\sup_r\bigl(x\cdot r-H(r)\bigr)$. Then $H^*$ is finite, convex and
+differentiable, $\nabla H^*$ is $\sigma^{-1}$-Lipschitz, and $\nabla H^*(x)$ is the unique maximiser $r$ of
+$x\cdot r-H(r)$; it is characterised by $x\in\partial H(r)$.
+\item[(F5)] \emph{Jensen's inequality.} If $g$ is concave and continuous on a compact convex set $P$ and $\nu$ is a
+Borel probability measure on $P$, then $\int g\,d\nu\le g\bigl(\int x\,d\nu\bigr)$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:basic}
+Let $R_K=\max_{k\in K}|k|$. Every $f\in\Adm_K(P)$ is $R_K$-Lipschitz, and $J_P(\mu)\le V/2$. Moreover $J(\mu)\ge0$.
+\end{lemma}
+
+\begin{proof}
+From~\eqref{eq:admissible}, $|f(y)-f(x)|\le\max\{h_K(y-x),h_K(x-y)\}\le R_K|y-x|$. Since $f-Q$ is concave and
+continuous, (F5) gives $\int(f-Q)\,d\mu\le(f-Q)(p)$, that is, $\int f\,d\mu-f(p)\le\int Q\,d\mu-Q(p)=V/2$. For the
+last claim take $k\in K$ and the linear function $f(x)=k\cdot x$: it lies in $\Adm_K(\R^d)$, since $f-Q$ is concave
+and $f(y)-f(x)=k\cdot(y-x)\le h_K(y-x)$, and its gap is $0$.
+\end{proof}
+
+\begin{lemma}\label{lem:translate}
+For $a\in\R^d$, a function $f$ belongs to $\Adm_K(P)$ if and only if $f(x)-a\cdot x$ belongs to $\Adm_{K-a}(P)$, and
+the two functions have the same Jensen gap. The fitted translates for $K-a$ are those for $K$ shifted by $a$,
+with the same fitted points.
+\end{lemma}
+
+\begin{proof}
+Subtracting a linear function does not affect concavity of $f-Q$, and $h_K(v)-a\cdot v=h_{K-a}(v)$. The Jensen gap of
+a linear function is zero because $\mu$ has mean $p$. Finally $c+K=(c+a)+(K-a)$.
+\end{proof}
+
+By Lemma~\ref{lem:translate}, when a fitted translate $c$ has been chosen we may replace $K$ by $c+K$ and assume
+$c=0$. Then $S=K$, $z(x)=\Pi_Kx$ and $f_0=Q-\tfrac12\dist(\cdot,K)^2$.
+
+\section{The whole-space value}\label{sec:whole}
+
+This section proves Theorem~A. The first lemma shows that a fitted translate exists, that the residuals of its
+fitted points average to zero, and that the fitted points do not depend on which fitted translate is chosen; the
+theorem is proved after it.
+
+\begin{lemma}\label{lem:fit}
+$\Phi_\mu$ is convex and attains its minimum. At every minimiser $c$ the residuals $r(x)=x-z(x)$ satisfy
+$\int r\,d\mu=0$, so $\int z\,d\mu=p$ and $p\in c+K$. If $c$ and $c'$ are two minimisers, then
+$\Pi_{c+K}x=\Pi_{c'+K}x$ for every $x\in\supp\mu$.
+\end{lemma}
+
+\begin{proof}
+Since $\dist(x,c+K)=\dist(x-c,K)$ and $\dist(\cdot,K)^2$ is convex, $\Phi_\mu$ is convex. It is continuous, and
+$\dist(x,c+K)\ge|c|-|x|-R_K$, so $\Phi_\mu(c)\to\infty$ as $|c|\to\infty$ because $\supp\mu$ is bounded; hence a
+minimiser exists. By (F1) and the chain rule, $c\mapsto\tfrac12\dist(x-c,K)^2$ is continuously differentiable with
+gradient $-(x-c-\Pi_K(x-c))=-(x-\Pi_{c+K}x)$, and this gradient is bounded for $x$ in the compact set $\supp\mu$ and $c$
+in a compact set. Differentiation under the integral sign gives $\nabla\Phi_\mu(c)=-2\int r\,d\mu$, which vanishes at a
+minimiser. Then $\int z\,d\mu=\int x\,d\mu=p$, and since $z$ takes values in the closed convex set $c+K$, so does its
+mean.
+
+Let $c,c'$ be minimisers with fitted points $z,z'$, and let $\Phi_*=\min\Phi_\mu$. The point $\tfrac12(z(x)+z'(x))$ lies in
+$\tfrac12(c+c')+K$, so by the parallelogram identity
+\begin{align*}
+\Phi_*\le\Phi_\mu\bigl(\tfrac12(c+c')\bigr)&\le\int\bigl|x-\tfrac12(z+z')\bigr|^2d\mu\\
+&=\tfrac12\int|x-z|^2d\mu+\tfrac12\int|x-z'|^2d\mu-\tfrac14\int|z-z'|^2d\mu\\
+&=\Phi_*-\tfrac14\int|z-z'|^2d\mu .
+\end{align*}
+Hence $z=z'$ almost everywhere, and since both are continuous, everywhere on $\supp\mu$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~A]
+Fix a fitted translate; by Lemma~\ref{lem:translate} we may take it to be $c=0$, so $z=\Pi_K$, $r(x)=x-z(x)$ and
+$\int r\,d\mu=0$, $p\in K$ by Lemma~\ref{lem:fit}.
+
+\emph{Upper bound.} Let $P$ be compact and convex with $\supp\mu\subseteq P$ and $z(x)\in P$ for all $x\in\supp\mu$, and
+let $f\in\Adm_K(P)$. The pushforward of $\mu$ under $z$ is a probability measure on $P$ with mean $p$, so (F5) applied
+to $f-Q$ gives $\int f(z(x))\,d\mu-f(p)\le\int Q(z(x))\,d\mu-Q(p)=\tfrac12\int|z-p|^2\,d\mu$. The slope condition gives
+$f(x)-f(z(x))\le h_K(r(x))=z(x)\cdot r(x)$, by (F1). Adding,
+\begin{equation}\label{eq:upper}
+\int f\,d\mu-f(p)\le\int\Bigl(z\cdot r+\tfrac12|z-p|^2\Bigr)d\mu .
+\end{equation}
+Expanding $V=\int|r+(z-p)|^2d\mu$ and using $\int r\cdot p\,d\mu=0$ gives
+$V=\int|r|^2d\mu+2\int z\cdot r\,d\mu+\int|z-p|^2d\mu$, so the right side of~\eqref{eq:upper} equals
+$\tfrac12\bigl(V-\int|r|^2d\mu\bigr)=\tfrac12(V-\min\Phi_\mu)$. Taking $P$ to be a large ball, for which the condition
+on $z$ holds trivially, and restricting functions in $\Adm_K(\R^d)$ to it, shows $J(\mu)\le\tfrac12(V-\min\Phi_\mu)$.
+
+\emph{The extremal function.} The identity in~\eqref{eq:f0} with $c=0$ reads
+$Q(x)-\tfrac12\min_{k\in K}|x-k|^2=\max_{k\in K}\bigl(k\cdot x-Q(k)\bigr)$, which is immediate. As a maximum of affine
+functions with slopes in $K$, $f_0$ satisfies the slope condition: if $k_y$ attains the maximum at $y$, then
+$f_0(y)-f_0(x)\le k_y\cdot(y-x)\le h_K(y-x)$. As $\dist(\cdot,K)^2$ is convex, $f_0-Q$ is concave. Since $p\in K$ we
+have $f_0(p)=Q(p)$, and
+\[
+\int f_0\,d\mu-f_0(p)=\int Q\,d\mu-Q(p)-\tfrac12\int|r|^2d\mu=\tfrac12(V-\min\Phi_\mu).
+\]
+So $J(\mu)=\tfrac12(V-\min\Phi_\mu)$, attained by $f_0$. For a general fitted translate $c$ the function $f_c$
+corresponds to $f_0$ under Lemma~\ref{lem:translate}.
+
+\emph{The domain.} Under the hypothesis on $z$ the upper bound~\eqref{eq:upper} gives $J_P(\mu)\le J(\mu)$, and the
+reverse inequality holds for every $P\supseteq\supp\mu$ by restriction. Independence of the fitted points from the
+fitted translate is Lemma~\ref{lem:fit}.
+\end{proof}
+
+\section{Strictly convex bodies}\label{sec:strict}
+
+We prove the necessity half of Theorem~B. The construction raises the extremal function $f_0$ at one point whose fitted
+point escapes $P$, while keeping its value on $K$ and keeping its slopes in $K$ at every point of $P$. We first record
+the only place where strict convexity enters.
+
+\begin{lemma}\label{lem:nearface}
+Let $K$ be strictly convex, $z\in\partial K$ and $\varepsilon>0$. There is $\tau>0$ such that every unit vector $n$
+with $h_K(n)-z\cdot n\le\tau$ satisfies $F_K(n)\subseteq\{k:|k-z|<\varepsilon\}$.
+\end{lemma}
+
+\begin{proof}
+Otherwise there are unit vectors $n_j$ and points $k_j\in F_K(n_j)$ with $h_K(n_j)-z\cdot n_j\to0$ and
+$|k_j-z|\ge\varepsilon$. Passing to a subsequence, $n_j\to n$ and $k_j\to k\in K$. By continuity of $h_K$,
+$k\cdot n=h_K(n)=z\cdot n$, so $k$ and $z$ are distinct points of $F_K(n)$. The segment joining them lies in the convex
+set $F_K(n)\subseteq\partial K$, which contradicts strict convexity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~B]
+Sufficiency is part of Theorem~A. For necessity, take the fitted translate to be $c=0$ (Lemma~\ref{lem:translate}),
+so that $f_0=Q-\tfrac12\dist(\cdot,K)^2$ attains $J(\mu)$ and $p\in K$. Suppose $x_*\in\supp\mu$ has
+$z=\Pi_Kx_*\notin P$. Let $l=\dist(z,P)>0$ and $r_*=x_*-z$; since $x_*\in P$ we have $|r_*|\ge l$, and $z\in\partial K$.
+
+\emph{The perturbation.} Let $\beta\colon[0,\infty)\to[0,1]$ be $0$ on $[0,l/8]$, $1$ on $[l/4,\infty)$, and
+$\beta(s)=3t^2-2t^3$ with $t=8s/l-1$ in between, and put $b(r)=\beta(|r|)$. Then $0\le\beta'\le12/l$,
+$|\beta''|\le384/l^2$ and $\beta'(s)/s\le96/l^2$, so $b$ is continuously differentiable, $|\nabla b|\le12/l$, $\nabla b=0$
+when $|r|\le l/8$ or $|r|\ge l/4$, and $\nabla b$ is Lipschitz with constant at most $384/l^2$. For $\delta>0$ set
+\[
+g_1(r)=Q(r)+h_K(r),\qquad g_2(r)=Q(r)+z\cdot r+\delta b(r),\qquad H_\delta=\max\{g_1,g_2\},
+\qquad f_\delta=Q-H_\delta^* .
+\]
+Fix $\delta>0$ so small that
+\begin{equation}\label{eq:delta}
+\frac{384\,\delta}{l^2}<\frac12,\qquad \frac{12\,\delta}{l}<\frac l4,\qquad \frac{8\delta}{l}\le\tau,
+\end{equation}
+where $\tau$ is given by Lemma~\ref{lem:nearface} for $z$ and $\varepsilon=l/4$.
+
+\emph{Basic properties.} First, $g_1^*=\tfrac12\dist(\cdot,K)^2$: for every $r$, $h_K(r)\ge z(x)\cdot r$ gives
+$x\cdot r-g_1(r)\le(x-z(x))\cdot r-Q(r)\le Q(x-z(x))$, with equality at $r=x-z(x)$ by (F1). So $f_0=Q-g_1^*$. Since $z\in
+K$ we have $z\cdot r\le h_K(r)$, hence $g_1\le H_\delta\le g_1+\delta$, and therefore $f_0\le f_\delta\le f_0+\delta$. On
+$K$ the value is unchanged: for $x\in K$, $H_\delta^*(x)\ge-H_\delta(0)=0$ and $H_\delta^*(x)\le g_1^*(x)=0$, so
+$f_\delta(x)=f_0(x)$; in particular $f_\delta(p)=f_0(p)$.
+
+The function $g_1-\tfrac12Q$ is convex. So is $g_2-\tfrac12Q$, because the gradient $\tfrac12r+\delta\nabla b(r)$ of
+$\tfrac12Q+\delta b$ satisfies
+$\bigl(\tfrac12r+\delta\nabla b(r)-\tfrac12s-\delta\nabla b(s)\bigr)\cdot(r-s)\ge(\tfrac12-384\delta/l^2)|r-s|^2\ge0$ by
+\eqref{eq:delta}. Hence $H_\delta-\tfrac12Q$ is convex, and (F4) applies with $\sigma=\tfrac12$: $H_\delta^*$ is
+differentiable with a $2$-Lipschitz gradient, and $\nabla H_\delta^*(x)=r(x)$, the unique $r$ with $x\in\partial
+H_\delta(r)$. Thus $f_\delta-Q=-H_\delta^*$ is concave on $\R^d$, $f_\delta$ is differentiable, and $\nabla
+f_\delta(x)=x-r(x)$.
+
+\emph{The value at $x_*$.} Since $|r_*|\ge l>l/4$, $b=1$ near $r_*$. By (F1), $h_K(r_*)=z\cdot r_*$, so
+$g_2(r_*)=g_1(r_*)+\delta>g_1(r_*)$ and $H_\delta=g_2$ near $r_*$, with $\nabla H_\delta(r_*)=r_*+z=x_*$. By (F4),
+$r(x_*)=r_*$, and
+\begin{equation}\label{eq:raise}
+H_\delta^*(x_*)=x_*\cdot r_*-Q(r_*)-z\cdot r_*-\delta=Q(r_*)-\delta=g_1^*(x_*)-\delta,
+\qquad\text{so}\qquad f_\delta(x_*)=f_0(x_*)+\delta .
+\end{equation}
+
+\emph{Slopes on $P$.} Let $x\in P$ and $r=r(x)$. By (F2) and (F3), $x\in\partial H_\delta(r)$ means that $x-r$ lies in
+the convex hull of $F_K(r)$, if $g_1$ is active at $r$, and of $z+\delta\nabla b(r)$, if $g_2$ is active at $r$. If $g_2$
+is not active, $x-r\in F_K(r)\subseteq K$. If $g_2$ is active and $|r|\le l/8$ or $|r|\ge l/4$, then $\nabla b(r)=0$
+and $x-r\in\conv(F_K(r)\cup\{z\})\subseteq K$. It remains to exclude that $g_2$ is active at $r$ with
+$l/8<|r|<l/4$. In that case $z\cdot r+\delta b(r)\ge h_K(r)$, so with $n=r/|r|$ we get
+$h_K(n)-z\cdot n\le\delta b(r)/|r|\le8\delta/l\le\tau$, and Lemma~\ref{lem:nearface} puts $F_K(r)=F_K(n)$ inside the
+open ball of radius $l/4$ about $z$. By~\eqref{eq:delta} so is $z+\delta\nabla b(r)$. The ball is convex, so
+$|x-r-z|<l/4$ and $|x-z|<l/4+|r|<l/2$, contradicting $x\in P$ and $\dist(z,P)=l$. Hence $\nabla f_\delta(x)=x-r(x)\in K$
+for every $x\in P$, and as $P$ is convex, $f_\delta$ satisfies the slope condition on $P$. So $f_\delta|_P\in\Adm_K(P)$.
+
+\emph{The gap.} Since $f_\delta(p)=f_0(p)$,
+\[
+\int f_\delta\,d\mu-f_\delta(p)=J(\mu)+\int(f_\delta-f_0)\,d\mu .
+\]
+The integrand is continuous and nonnegative and equals $\delta$ at $x_*\in\supp\mu$, so it exceeds $\delta/2$ on a
+neighbourhood of $x_*$, which has positive $\mu$-measure. Therefore $J_P(\mu)>J(\mu)$.
+\end{proof}
+
+\begin{remark}\label{rem:finite}
+For a measure with finitely many atoms the proof gives a quantitative bound: if the atom $x_*$ has mass $\lambda_*$,
+then $J_P(\mu)\ge J(\mu)+\lambda_*\delta$ for any $\delta$ satisfying~\eqref{eq:delta}. The only constant that is not
+explicit is $\tau$; Section~\ref{sec:lens} computes it for a lens.
+\end{remark}
+
+\section{Bodies whose boundary contains a segment}\label{sec:flat}
+
+This section shows that strict convexity cannot be dropped from Theorem~B: when the boundary of $K$ contains a
+segment, three atoms and a polytope give equality $J_P(\mu)=J(\mu)$ although a fitted point lies outside $P$.
+
+\begin{proposition}\label{prop:flat}
+Suppose that $\partial K$ contains a segment $[a,b]$ with $a\ne b$. Then there are three points $x_1,x_2,x_3$,
+positive weights and a polytope $P$ with nonempty interior containing $x_1,x_2,x_3$ such that, for
+$\mu=\tfrac14\delta_{x_1}+\tfrac14\delta_{x_2}+\tfrac12\delta_{x_3}$, where $\delta_x$ is the unit mass at $x$, at least one of the fitted points $z(x_1)$, $z(x_2)$
+lies outside $P$, and nevertheless $J_P(\mu)=J(\mu)$. The three residuals $x_i-z(x_i)$ are distinct.
+\end{proposition}
+
+\begin{proof}
+The idea is to put two atoms above the segment and one across from it, so that their fitted points are $a$, $b$
+and a point $q$ of the opposite face, and to bound every admissible function on a polytope that omits $a$ or $b$
+by a chain of five inequalities, each of which is an equality for the extremal function $f_0$.
+
+Let $m=\tfrac12(a+b)$ and let $n$ be a unit outer normal of $K$ at $m$, so $n\cdot m=h_K(n)$. Since $n\cdot a$ and
+$n\cdot b$ are at most $h_K(n)$ and average to it, both equal it: $a,b\in F_K(n)$. Choose $q\in F_K(-n)$ and $R>0$, and
+put
+\[
+x_1=a+Rn,\qquad x_2=b+2Rn,\qquad x_3=q-\tfrac32Rn .
+\]
+By (F1), $z(x_1)=a$, $z(x_2)=b$, $z(x_3)=q$ for the translate $K$ itself, with residuals $Rn$, $2Rn$, $-\tfrac32Rn$. Their
+weighted sum is $R n(\tfrac14+\tfrac24-\tfrac34)=0$, so $0$ is a critical point of the convex function $\Phi_\mu$ and
+hence a fitted translate. The mean is $p=\tfrac12(m+q)\in K$, and by Theorem~A
+\[
+J(\mu)=\tfrac12\Bigl(V-\textstyle\sum_i\lambda_i|x_i-z(x_i)|^2\Bigr),
+\]
+where $\lambda_1=\lambda_2=\tfrac14$, $\lambda_3=\tfrac12$.
+
+Let $P_0=\conv\{x_1,x_2,x_3,m,q,b+Rn\}$; it also contains $p\in[m,q]$ and $m+Rn=\tfrac12(x_1+b+Rn)$.
+
+\emph{An escaping fitted point.} Let $v=(a-b)/|a-b|$; then $v\cdot n=0$ and $v\cdot a>v\cdot m>v\cdot b$. If $v\cdot
+q\le v\cdot m$, the largest value of $v\cdot x$ on $P_0$ is $v\cdot a$, attained among the six generators only at
+$x_1$, so the face of $P_0$ where $v\cdot x=v\cdot a$ is $\{x_1\}$ and $a\notin P_0$. If $v\cdot q\ge v\cdot m$, the
+smallest value of $v\cdot x$ on $P_0$ is $v\cdot b$, attained only at $x_2$ and $b+Rn$, so that face is the segment
+$[b+Rn,b+2Rn]$ and $b\notin P_0$. Let $P=P_0+[-\varepsilon,\varepsilon]^d$ with $\varepsilon>0$ so small that $\varepsilon\sqrt d$ is less than the distance
+from the escaping point $a$ or $b$ to $P_0$. Then $P$ is a polytope with nonempty interior and the same fitted point lies
+outside $P$.
+
+\emph{The upper bound.} Let $f\in\Adm_K(P_0)$. Concavity of $f-Q$ on the segments $[m,q]$ and $[a+Rn,b+Rn]$, whose
+midpoints are $p$ and $m+Rn$, gives
+\[
+\tfrac12f(m)+\tfrac12f(q)-f(p)\le\tfrac18|m-q|^2,\qquad
+\tfrac12f(a+Rn)+\tfrac12f(b+Rn)-f(m+Rn)\le\tfrac18|a-b|^2 .
+\]
+The slope condition along three segments in the directions $\pm n$ gives
+\[
+f(m+Rn)-f(m)\le R\,n\cdot m,\qquad f(x_2)-f(b+Rn)\le R\,n\cdot m,\qquad f(x_3)-f(q)\le-\tfrac32R\,n\cdot q,
+\]
+using $h_K(n)=n\cdot m$ and $h_K(-n)=-n\cdot q$. Writing
+\[
+\tfrac14f(x_1)+\tfrac14f(x_2)+\tfrac12f(x_3)-f(p)
+=\tfrac12\Bigl[\tfrac12f(x_1)+\tfrac12f(b+Rn)\Bigr]+\tfrac14\bigl[f(x_2)-f(b+Rn)\bigr]+\tfrac12f(x_3)-f(p)
+\]
+and inserting the five inequalities in turn gives
+\begin{equation}\label{eq:chain}
+\int f\,d\mu-f(p)\le\tfrac18|m-q|^2+\tfrac1{16}|a-b|^2+\tfrac34R\,n\cdot(m-q).
+\end{equation}
+
+\emph{Equality.} Each of the five inequalities is an equality for $f_0=Q-\tfrac12\dist(\cdot,K)^2$. On $[m,q]\subseteq
+K$ the function $f_0$ equals $Q$. Every point of $[a,b]+Rn$ has the form $k+Rn$ with $k\in F_K(n)$, so by (F1) its
+nearest point in $K$ is $k$ and $f_0=Q-R^2/2$ there. Along a ray $k+sn$ with $k\in F_K(n)$, $s\ge0$, the gradient of
+$f_0$ is $\Pi_K(k+sn)=k$, so $f_0(k+sn)-f_0(k)=s\,k\cdot n=s\,h_K(n)$; the same holds along $q-sn$. Hence the right
+side of~\eqref{eq:chain} is the gap of $f_0$, which is $J(\mu)$. So $J_{P_0}(\mu)\le J(\mu)$. Every function in
+$\Adm_K(P)$ restricts to a function in $\Adm_K(P_0)$, so $J(\mu)\le J_P(\mu)\le J_{P_0}(\mu)\le J(\mu)$.
+\end{proof}
+
+\begin{corollary}\label{cor:exact}
+For a convex body $K$ the following are equivalent: (a) for every compact convex $P$ and every Borel probability measure
+$\mu$ on $P$, $J_P(\mu)=J(\mu)$ holds if and only if $z(x)\in P$ for all $x\in\supp\mu$; (b) the same with $\mu$
+restricted to measures with three atoms; (c) $K$ is strictly convex.
+\end{corollary}
+
+\begin{proof}
+(c) implies (a) by Theorem~B, (a) implies (b) trivially, and if $K$ is not strictly convex then
+Proposition~\ref{prop:flat} contradicts (b).
+\end{proof}
+
+\begin{example}\label{ex:square}
+Let $K=[-1,1]^2$, $n=(1,0)$, $a=(1,1)$, $b=(1,-1)$, $q=(-1,0)$ and $R=1$. The points are $x_1=(2,1)$, $x_2=(3,-1)$,
+$x_3=(-\tfrac52,0)$ with weights $\tfrac14,\tfrac14,\tfrac12$, the mean is $p=0$ and $m=(1,0)$. The variance is
+$V=\tfrac14\cdot5+\tfrac14\cdot10+\tfrac12\cdot\tfrac{25}4=\tfrac{55}8$, the residuals have squared lengths $1,4,\tfrac94$
+with weighted mean $\tfrac{19}8$, and $J(\mu)=\tfrac12(\tfrac{55}8-\tfrac{19}8)=\tfrac94$. The right side
+of~\eqref{eq:chain} is $\tfrac12+\tfrac14+\tfrac32=\tfrac94$. Here $v=(0,1)$ and $v\cdot q=v\cdot m=0$, so both fitted
+points $(1,1)$ and $(1,-1)$ lie outside $P_0$. Indeed $P_0$ is the quadrilateral with vertices $(-\tfrac52,0)$,
+$(2,-1)$, $(3,-1)$ and $(2,1)$, which contains $(1,0)$ and $(-1,0)$ in its interior; its upper edge passes through
+$(1,\tfrac79)$ and its lower edge through $(1,-\tfrac79)$. Thus $J_{P_0}(\mu)=J(\mu)=\tfrac94$ although neither fitted
+point of the two right-hand atoms lies in $P_0$.
+\end{example}
+
+\section{Bodies for which the domain never matters}\label{sec:classification}
+
+This section proves Theorem~C. Lemmas~\ref{lem:equator} and~\ref{lem:examples} show that for the bodies named in the
+theorem the domain never matters; Lemma~\ref{lem:prism} turns a simplex that does not fit into $K$ into a thin prism on
+which it does, and Lemmas~\ref{lem:constwidth} and~\ref{lem:lines} find such a simplex for every other body.
+
+\begin{lemma}\label{lem:equator}
+Suppose that for every unit vector $w$ there is $a\in\R$ such that $y+(a-w\cdot y)w\in K$ for all $y\in K$. Then for
+every $\mu$ the fitted points of $\supp\mu$ lie in $\conv(\supp\mu)$, and consequently $J_P(\mu)=J(\mu)$ for every
+compact convex $P\supseteq\supp\mu$.
+\end{lemma}
+
+The hypothesis says that the orthogonal projection of $K$ along $w$ onto the hyperplane $\{w\cdot y=a\}$ lies in $K$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:equator}]
+The hypothesis is invariant under translation, so it holds for the fitted translate $S=c+K$. Let $C=\conv(\supp\mu)$,
+a compact convex set, and suppose $z(x_0)\notin C$ for some $x_0\in\supp\mu$. Choose a unit vector $w$ with
+$w\cdot z(x_0)>\max_{y\in C}w\cdot y$, and let $a$ be the number given by the hypothesis for $S$ and $w$. For any
+$x$, apply (F1) to the point $y=z(x)+(a-w\cdot z(x))w\in S$: since $y-z(x)$ is a multiple of $w$,
+\begin{equation}\label{eq:sign}
+\bigl(a-w\cdot z(x)\bigr)\,\bigl(w\cdot r(x)\bigr)\le0,\qquad r(x)=x-z(x).
+\end{equation}
+At $x_0$ we have $w\cdot r(x_0)=w\cdot x_0-w\cdot z(x_0)<0$, so $w\cdot z(x_0)\le a$. The function $w\cdot r$ is
+continuous and negative at $x_0\in\supp\mu$, so it is negative on a set of positive measure; since $\int w\cdot
+r\,d\mu=0$ by Lemma~\ref{lem:fit}, there is $x_1\in\supp\mu$ with $w\cdot r(x_1)>0$, and~\eqref{eq:sign} gives $w\cdot
+z(x_1)\ge a$. Then $w\cdot x_1=w\cdot z(x_1)+w\cdot r(x_1)>a\ge w\cdot z(x_0)>w\cdot x_1$, a contradiction. The last
+statement follows from Theorem~A.
+\end{proof}
+
+For a body of constant width $D$ we need three elementary facts, each proved in a line. For every $k,k'\in K$,
+$|k-k'|=e\cdot(k-k')\le w_K(e)=D$ with $e=(k-k')/|k-k'|$, so the diameter of $K$ is at most $D$. If $k\in F_K(u)$ and
+$k'\in F_K(-u)$ for a unit vector $u$, then $u\cdot(k-k')=h_K(u)+h_K(-u)=D\ge|k-k'|$, so $k-k'=Du$. Consequently both
+$F_K(u)$ and $F_K(-u)$ are single points, which we call $s(u)$ and $s(-u)$, and
+\begin{equation}\label{eq:width}
+s(u)-s(-u)=Du\qquad\text{for every unit vector }u.
+\end{equation}
+
+\begin{lemma}\label{lem:examples}
+The hypothesis of Lemma~\ref{lem:equator} holds for Euclidean balls in every dimension and for bodies of constant width
+in the plane.
+\end{lemma}
+
+\begin{proof}
+For the ball of centre $o$, take $a=w\cdot o$: the map $y\mapsto y+(a-w\cdot y)w$ is the orthogonal projection onto a
+hyperplane through $o$ and does not increase the distance to $o$. Let $d=2$ and let $K$ have constant width. Given $w$,
+let $u$ be a unit vector orthogonal to $w$. By~\eqref{eq:width} the segment $[s(-u),s(u)]\subseteq K$ is parallel to
+$u$, so all its points have the same value $a=w\cdot s(u)$ of $w\cdot y$. For $y\in K$ we have $u\cdot s(-u)\le u\cdot
+y\le u\cdot s(u)$, so the segment contains a point $y''$ with $u\cdot y''=u\cdot y$, and in the coordinates $(u,w)$ this
+point is $y+(a-w\cdot y)w$.
+\end{proof}
+
+The next lemma produces failures. For a linear subspace $E$ let $\pi$ denote the orthogonal projection onto $E$, and
+$E^\perp$ its orthogonal complement.
+
+\begin{lemma}\label{lem:prism}
+Let $E$ be a linear subspace of dimension $j\ge1$ and let $x_0,\dots,x_j\in\pi K$ be the vertices of a $j$-simplex
+$T\subseteq E$. Let $\mu=\sum_i\lambda_i\delta_{x_i}$ with $\lambda_i>0$, and let $V$ be its variance. For every
+$\kappa\in(0,1)$ there is $\eta>0$ such that the polytope
+\[
+P_\eta=T+C_\eta,\qquad C_\eta=\{y\in E^\perp:|y\cdot e|\le\eta\text{ for every }e\in\mathcal E\},
+\]
+where $\mathcal E$ is a fixed orthonormal basis of $E^\perp$, satisfies $J_{P_\eta}(\mu)\ge\kappa V/2$. If no translate of $T$
+is contained in $K$, then $J(\mu)<V/2$, and $J_{P_\eta}(\mu)>J(\mu)$ for suitable $\eta>0$.
+\end{lemma}
+
+\begin{proof}
+Choose $y_i\in K$ with $\pi y_i=x_i$, and write $y_i=x_i+\ell_i$ with $\ell_i\in E^\perp$. The affine hull of $T$ is
+$E$, so there is a unique affine map $\Lambda\colon E\to E^\perp$ with $\Lambda(x_i)=\ell_i$; write $\Lambda(x)=\Lambda_0+Nx$ with $N$ linear.
+For $x=\sum_i\theta_ix_i\in T$ in barycentric coordinates, $x+\Lambda(x)=\sum_i\theta_iy_i\in K$. Fix a ball
+$o+\rho B\subseteq K$, where $B$ is the closed unit ball, with $\rho>0$ and write $o=o_E+o_\perp$. For $x\in E$, $y\in E^\perp$ define
+\[
+f(x+y)=\kappa Q(x)+(1-\kappa)\,o_E\cdot x+\bigl(\kappa \Lambda(x)+(1-\kappa)o_\perp\bigr)\cdot y-\tfrac A2|y|^2,
+\]
+with $A\ge0$ chosen so that $\kappa^2\|N\|^2\le(1-\kappa)(1+A)$. Then
+\[
+Q(x+y)-f(x+y)=\tfrac{1-\kappa}2|x|^2-\kappa\,y\cdot Nx+\tfrac{1+A}2|y|^2+(\text{affine terms})
+\]
+and the quadratic part is at least $\tfrac{1-\kappa}2|x|^2-\kappa\|N\||x||y|+\tfrac{1+A}2|y|^2\ge0$, so $f-Q$ is
+concave on $\R^d$. The gradient of $f$ at $x+y$ is
+$\kappa\bigl(x+\Lambda(x)\bigr)+(1-\kappa)o+\bigl(\kappa N^{\mathsf T}y-Ay\bigr)$, where $N^{\mathsf T}\colon E^\perp\to E$
+is the adjoint of $N$. For $x\in T$ the first two terms lie in
+$\kappa K+(1-\kappa)o$, and the ball of radius $(1-\kappa)\rho$ about any such point lies in
+$\kappa K+(1-\kappa)(o+\rho B)\subseteq K$. On $P_\eta$ we have $|y|\le\eta\sqrt d$, so if
+$(\kappa\|N\|+A)\eta\sqrt d\le(1-\kappa)\rho$ then $\nabla f\in K$ on the convex set $P_\eta$, and $f|_{P_\eta}\in
+\Adm_K(P_\eta)$. At the atoms $y=0$ and $f(x_i)=\kappa Q(x_i)+(1-\kappa)o_E\cdot x_i$; the linear part has gap zero, so
+the gap of $f$ is $\kappa V/2$.
+
+If $\min\Phi_\mu=0$, then all $x_i$ lie in some $c+K$, and so does $T$. Hence if no translate of $T$ lies in $K$, then
+$\min\Phi_\mu>0$ and $J(\mu)<V/2$ by Theorem~A; choosing $\kappa$ with $\kappa V/2>J(\mu)$ gives the last claim.
+\end{proof}
+
+\begin{lemma}\label{lem:constwidth}
+If $w_K(u)\,u\in K-K$ for every unit vector $u$, then $K$ has constant width.
+\end{lemma}
+
+\begin{proof}
+Assume $d\ge2$. The support function of $K-K$ is $w_K$. Let $u,v$ be unit vectors at angle $\theta<\pi/2$. Applying
+$h_{K-K}(v)\ge v\cdot\bigl(w_K(u)u\bigr)$ and the same with $u,v$ exchanged gives $w_K(u)\cos\theta\le w_K(v)$ and
+$w_K(v)\cos\theta\le w_K(u)$, so $|\log w_K(u)-\log w_K(v)|\le-\log\cos\theta$. Join two unit vectors by an arc of a
+great circle of length $\alpha\le\pi$ and divide it into $j$ equal pieces. Summing the bound over the pieces gives
+$|\log w_K(u)-\log w_K(v)|\le-j\log\cos(\alpha/j)$, which tends to $0$ as $j\to\infty$.
+\end{proof}
+
+\begin{lemma}\label{lem:lines}
+Let $d\ge3$ and let $K$ have constant width $D$. For a unit vector $u$ let $\ell_u=s(u)+\R u$; by~\eqref{eq:width},
+$\ell_u=\ell_{-u}$. If every two of these lines meet, then $K$ is a ball.
+\end{lemma}
+
+\begin{proof}
+Lines with the same direction coincide, so two lines with different directions meet in exactly one point. Fix
+independent unit vectors $u_1,u_2$, let $o$ be the common point of $\ell_{u_1}$ and $\ell_{u_2}$, and let $H$ be the
+plane through $o$ spanned by $u_1,u_2$. A line $\ell_u$ with $u\notin\operatorname{span}(u_1,u_2)$ is not contained in
+$H$, so it meets $H$ in at most one point; it meets both $\ell_{u_1}$ and $\ell_{u_2}$, hence at the single point
+$o$. Since $d\ge3$, such a line $\ell_{u_3}$ exists. A line $\ell_u$ with $u\in\operatorname{span}(u_1,u_2)$ and
+$u\ne\pm u_1$ meets $\ell_{u_1}$ in a point of $H$, so it lies in $H$; it also meets $\ell_{u_3}$, whose only point in
+$H$ is $o$. Thus every line $\ell_u$ passes through $o$, that is, $s(u)-o$ is parallel to $u$ for every $u$.
+
+By (F2), $h_K$ is differentiable off the origin with $\nabla h_K(u)=s(u)$. So $g(u)=h_K(u)-o\cdot u$ has gradient
+$s(u)-o$, parallel to $u$, and the derivative of $g$ along every curve on the unit sphere vanishes. The sphere is
+connected, so $g$ is constant on it, and $g(u)+g(-u)=w_K(u)=D$ gives $g=D/2$ there. Hence
+$h_K(u)=o\cdot u+\tfrac D2|u|$, the support function of the ball of radius $D/2$ about $o$, and two convex bodies with the
+same support function are equal.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~C]
+The proof has two halves. Sufficiency follows from Lemmas~\ref{lem:examples} and~\ref{lem:equator}. For the converse
+we use Lemma~\ref{lem:prism}: a simplex in a subspace $E$ whose vertices lie in the projection $\pi K$ but no
+translate of which lies in $K$, with an atom at each vertex, gives a thin prism $P$ with $J_P(\mu)>J(\mu)$. When the
+width is not constant, the two endpoints of a projection of $K$ onto a line serve; for a body of constant width in
+$d\ge3$ that is not a ball, two of the lines $\ell_u$, $\ell_v$ do not meet, and three points of the projection onto
+the plane spanned by $u$ and $v$ serve.
+
+\emph{Sufficiency.} If $d\le2$ and $K$ has constant width, or $K$ is a ball, Lemmas~\ref{lem:examples}
+and~\ref{lem:equator} give $J_P(\mu)=J(\mu)$ for every $P$ and $\mu$. In dimension one every convex body is a segment,
+which is a ball.
+
+\emph{Two atoms, constant width.} Let $K$ have constant width $D$ and $\mu=\lambda_1\delta_{x_1}+\lambda_2\delta_{x_2}$
+with $\lambda_i>0$; one atom is the case $x_1=x_2$. With the fitted translate taken to be $0$, the residuals satisfy
+$\lambda_1r_1+\lambda_2r_2=0$ by Lemma~\ref{lem:fit}. If $r_1=0$ then $r_2=0$ and $z(x_i)=x_i\in P$. Otherwise
+$r_1=a_1n$ and $r_2=-a_2n$ with $n$ a unit vector and $a_1,a_2>0$; by (F1), $z(x_1)=s(n)$ and $z(x_2)=s(-n)$, and
+by~\eqref{eq:width}
+\[
+x_1=x_2+(a_2+D+a_1)\,n,\qquad z(x_2)=x_2+a_2\,n,\qquad z(x_1)=x_2+(a_2+D)\,n,
+\]
+so both fitted points lie on the segment $[x_2,x_1]\subseteq P$. Theorem~A gives $J_P(\mu)=J(\mu)$.
+
+\emph{Nonconstant width.} If $K$ does not have constant width, Lemma~\ref{lem:constwidth} gives a unit vector $u$ with
+$w_K(u)u\notin K-K$. Take $E=\R u$ and $T=\pi K$, a segment of length $w_K(u)$ whose two endpoints we take as atoms
+with any positive weights. A translate of $T$ inside $K$ would give $w_K(u)u\in K-K$, so Lemma~\ref{lem:prism}
+yields a polytope $P$ with nonempty interior and $J_P(\mu)>J(\mu)$.
+
+\emph{Constant width, not a ball, $d\ge3$.} By Lemma~\ref{lem:lines} there are unit vectors $u,v$ for which
+$\ell_u$ and $\ell_v$ do not meet; then $v\ne\pm u$. Let $E=\operatorname{span}(u,v)$ and take as atoms the three points
+\[
+t_1=\pi s(u),\qquad t_2=\pi s(-u),\qquad t_3=\pi s(v)
+\]
+of $\pi K$, with any positive weights. Note that $u\cdot\pi y=u\cdot y$ and $v\cdot\pi y=v\cdot y$ for every $y$, so
+$h_{\pi K}(u)=h_K(u)$, and the only point of $K$ projecting to a point $t\in\pi K$ with $u\cdot t=h_K(u)$ is $s(u)$;
+similarly for $-u$ and $v$.
+
+The three points are not collinear. If $t_3=t_1$, then $s(v)$ projects to $t_1$, so $s(v)=s(u)$ and the lines meet.
+The same argument excludes $t_3=t_2$. If $t_3$ lay on the line through $t_1,t_2$, which has direction $u$
+by~\eqref{eq:width}, it would lie strictly between them, since every point of $\pi K$ has $u\cdot t$ between $u\cdot
+t_2$ and $u\cdot t_1$. But $t_3$ is the only point of $\pi K$ maximising $v\cdot t$, and a linear function on the
+segment $[t_2,t_1]\subseteq\pi K$ is either constant there or larger at an endpoint than at every interior point;
+either way an interior point is not its unique maximiser.
+
+No translate of the triangle $T=\conv\{t_1,t_2,t_3\}$ lies in $K$. Suppose $T+e\subseteq K$. Then $u\cdot(t_1+e)\le
+h_K(u)=u\cdot t_1$ and $-u\cdot(t_2+e)\le h_K(-u)=-u\cdot t_2$, so $u\cdot e=0$ and $t_1+e$ is a point of $K$ with
+$u\cdot(t_1+e)=h_K(u)$, that is, $t_1+e=s(u)$. Thus $e=s(u)-\pi s(u)\in E^\perp$, so $v\cdot e=0$, and in the same way
+$t_3+e=s(v)$, that is, $e=s(v)-\pi s(v)$. Then $s(v)-s(u)=\pi s(v)-\pi s(u)\in E$, so $\ell_u$ and $\ell_v$ both lie
+in the plane $s(u)+E$ and, having different directions, meet; a contradiction. Lemma~\ref{lem:prism} gives a
+polytope $P$ with nonempty interior and $J_P(\mu)>J(\mu)$.
+
+The three cases cover every convex body not listed in (i) and (ii), and they give the statements on the number of
+atoms.
+\end{proof}
+
+\begin{remark}\label{rem:metric}
+If $Q$ is replaced by $Q_G(x)=\tfrac12x^{\mathsf T}Gx$ with $G$ positive definite, the substitution $x=G^{-1/2}x'$ turns
+the problem into the one studied here with $K$ replaced by $G^{-1/2}K$, so Theorems~A--C apply to $G^{-1/2}K$.
+\end{remark}
+
+\section{An explicit witness for a lens}\label{sec:lens}
+
+Theorem~B says that a fitted point outside $P$ makes $J_P(\mu)$ larger than $J(\mu)$ when $K$ is strictly convex. This
+section gives a body, two atoms and a rectangle for which the increase can be checked by hand.
+
+\begin{example}\label{ex:lens}
+Let $K$ be the intersection of the two closed disks of radius $\sqrt{10}$ about $w_0=(2,-2)$ and $-w_0$. It is strictly
+convex, symmetric about the origin, contains a disk about the origin of radius $\sqrt{10}-2\sqrt2>0$, and has corners
+at $\pm z$ with $z=(1,1)$, where $|z\mp w_0|^2=10$. Let $P=[-5,5]\times[-\tfrac14,\tfrac14]$ and
+$\mu=\tfrac12\delta_{x_+}+\tfrac12\delta_{x_-}$ with $x_\pm=\pm(5,0)$. Then $J(\mu)=4$, both fitted points lie at
+distance $\tfrac34$ from $P$, and for $\delta=2^{-12}$ there is an explicit $f\in\Adm_K(P)$ with gap $4+\delta$, so
+$J_P(\mu)\ge4+2^{-12}$.
+\end{example}
+
+\begin{proof}[Proof of the claims in Example~\ref{ex:lens}]
+The proof goes in three steps. We compute $J(\mu)$ with Theorem~A, prove a curvature inequality for the lens, and
+then add two small bumps at the corners $\pm z$ to the support function, as in Section~\ref{sec:strict}; the
+inequality keeps the gradient of the resulting function in $K$ on $P$, and the bumps raise its gap above $4$.
+
+At $z$ the two outer normals of the disks are $n_1=(3,-1)/\sqrt{10}$ and $n_2=(-1,3)/\sqrt{10}$, and since the disks
+have a common interior point, the normal cone of $K$ at $z$ consists of the combinations $\alpha_1n_1+\alpha_2n_2$ with
+$\alpha_1,\alpha_2\ge0$. The vector $r_+=(4,-1)=\tfrac{11}8(3,-1)+\tfrac18(-1,3)$ lies in it, so $\Pi_Kx_+=z$ with residual
+$r_+$, and by symmetry $\Pi_Kx_-=-z$ with residual $-r_+$. The residuals cancel, so $0$ is a fitted translate, $p=0$,
+$V=25$, $|r_+|^2=17$ and $J(\mu)=\tfrac12(25-17)=4$ by Theorem~A. The nearest point of $P$ to $\pm z$ is
+$\pm(1,\tfrac14)$, at distance $\tfrac34$.
+
+\emph{A curvature inequality.} Let $k\in F_K(n)$ for a unit vector $n$, and $y\in K$. Then
+\begin{equation}\label{eq:lensball}
+|k-y|^2\le2\sqrt{10}\;n\cdot(k-y).
+\end{equation}
+If $k$ is not a corner, $n$ is the outer normal at $k$ of one of the two disks, say the disk $\Delta$ of radius
+$\rho=\sqrt{10}$ with centre $c_\Delta$, and $k=c_\Delta+\rho n$; for $y\in\Delta$,
+$|k-y|^2=\rho^2-2\rho\,n\cdot(y-c_\Delta)+|y-c_\Delta|^2\le2\rho\bigl(\rho-n\cdot(y-c_\Delta)\bigr)=2\rho\,n\cdot(k-y)$.
+If $k=\pm z$, then $n=\alpha_1n_1+\alpha_2n_2$ with $\alpha_1,\alpha_2\ge0$ and $\alpha_1+\alpha_2\ge|n|=1$, and adding
+$\alpha_1$ times the inequality for the first disk to $\alpha_2$ times that for the second gives~\eqref{eq:lensball}.
+
+\emph{The function.} Let $b(r)=\beta(|r|)$ with $\beta=0$ on $[0,\tfrac18]$, $\beta=1$ on $[\tfrac14,\infty)$ and
+$\beta(s)=3t^2-2t^3$, $t=8s-1$, in between; as in Section~\ref{sec:strict}, $|\nabla b|\le12$ and $\nabla b$ is
+$384$-Lipschitz. Let
+\[
+H(r)=Q(r)+\max\bigl\{h_K(r),\;z\cdot r+\delta b(r),\;-z\cdot r+\delta b(r)\bigr\},\qquad f=Q-H^*,\qquad\delta=2^{-12}.
+\]
+Since $384\delta<\tfrac12$, each of the three branches minus $\tfrac12Q$ is convex, so (F4) applies as before, and
+$f-Q$ is concave with $\nabla f(x)=x-r(x)$. Let $x\in P$ and $r=r(x)$. If an added branch, with $\pm z=:e$, is active at
+$r$ with $\tfrac18<|r|<\tfrac14$, then $h_K(n)-e\cdot n\le\delta/|r|\le8\delta$ for $n=r/|r|$, and~\eqref{eq:lensball}
+with $y=e$ gives $|k-e|^2\le16\sqrt{10}\,\delta<\tfrac1{16}$ for every $k\in F_K(n)$, so $|k-e|<\tfrac14$. The two added
+branches cannot both be active there: a point of $F_K(n)$ would then lie within $\tfrac14$ of both $z$ and $-z$, while
+$|2z|=2\sqrt2>\tfrac12$. The slope of the
+active added branch, minus $r$, is $e+\delta\nabla b(r)$, within $12\delta<\tfrac14$ of $e$. By (F3), $|x-r-e|<\tfrac14$
+and $|x-e|<\tfrac12<\tfrac34$, which is impossible for $x\in P$. In every other case each active slope minus $r$ lies
+in $F_K(r)$ or is $\pm z$, all in $K$. Hence $\nabla f\in K$ on $P$ and $f\in\Adm_K(P)$.
+
+\emph{The values.} $H\ge Q+h_K\ge Q\ge0$ because $0\in K$, and $H(0)=0$, so $H^*(0)=0$ and $f(0)=0$. At $r_+$, where
+$|r_+|=\sqrt{17}$ and $b=1$ nearby, the branch with $+z$ equals $Q(r_+)+3+\delta$, which exceeds $Q(r_+)+h_K(r_+)=Q(r_+)+3$
+and $Q(r_+)-3+\delta$; its gradient there is $r_++z=x_+$. So $r(x_+)=r_+$ and
+$f(x_+)=Q(x_+)-x_+\cdot r_++Q(r_+)+z\cdot r_++\delta=Q(z)+z\cdot r_++\delta=1+3+\delta$. By symmetry
+$f(x_-)=4+\delta$, and the gap of $f$ is $4+\delta$.
+\end{proof}
+
+In this example the general proof of Section~\ref{sec:strict} would use shell radii $\tfrac3{32}$ and $\tfrac3{16}$ (that is, $l/8$ and $l/4$ with $l=\tfrac34$);
+inequality~\eqref{eq:lensball} gives an explicit value of the constant $\tau$ of Lemma~\ref{lem:nearface} and allows
+the slightly larger radii used here. The exact value of $J_P(\mu)$ in this example is not determined here; the
+argument gives only the lower bound $4+2^{-12}$ and, by Lemma~\ref{lem:basic}, the upper bound $V/2=\tfrac{25}2$.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside
+the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs,
+failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's
+work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Codex agents (OpenAI, GPT-6.2) proposed Theorems~A, B and~C, Proposition~\ref{prop:flat} and Example~\ref{ex:lens}, with
+sketches of proofs. Claude Opus~5.5 (Anthropic) checked these arguments, wrote the proofs in the form given here, the
+supplementary scripts and the text. The author directed the work and is responsible for its content.
+
+\section*{Code and data availability}
+Two Python scripts check the examples. \texttt{square\_check.py} verifies Example~\ref{ex:square} in exact rational
+arithmetic: the fitted translate, the value $9/4$, the bound~\eqref{eq:chain} and the position of the fitted points.
+\texttt{lens\_check.py} evaluates the function of Example~\ref{ex:lens} at the atoms and, on a grid of $401\times41$
+points of $P$, certifies $\nabla f(x)\in K$ by exhibiting the maximiser $r(x)$ and the subgradient condition of (F4); it
+is a check of the example and is not used in the proof. Both are in the repository
+\begin{center}
+\small\url{https://github.com/yspennstate/jensen-gap-slope-body-domains}
+\end{center}
+No other data were generated or analysed.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+Each symbol is listed with its meaning and the place where it is defined. Letters used only inside one proof are
+defined there and not listed.
+
+\smallskip
+\begin{tabular}{p{0.22\textwidth}p{0.70\textwidth}}
+\toprule
+Symbol & Meaning (where defined)\\ \midrule
+$d$, $x\cdot y$, $|x|$ & dimension, inner product and norm of $\R^d$ (Section~\ref{sec:intro})\\
+$Q$ & the quadratic $Q(x)=|x|^2/2$ (Section~\ref{sec:intro})\\
+$L$ & the radius of the ball in the example of Section~\ref{sec:intro}\\
+$K$, $h_K$ & a convex body and its support function (Section~\ref{sec:intro})\\
+$\Pi_S$, $\dist(x,S)$ & nearest-point projection onto a closed convex set and the distance to it (Section~\ref{sec:intro})\\
+$P$ & a convex domain, compact in the main results (Definition~\ref{def:admissible})\\
+$\Adm_K(P)$ & the admissible functions, conditions~\eqref{eq:admissible} (Definition~\ref{def:admissible})\\
+$\mu$, $\supp\mu$, $p$, $V$ & a probability measure, its support, mean and variance (Section~\ref{sec:intro})\\
+$J_P(\mu)$, $J(\mu)$ & the sharp Jensen gap on $P$ and on $\R^d$ (equation~\eqref{eq:JP})\\
+$\Phi_\mu$ & mean squared distance to a translate of $K$ (equation~\eqref{eq:Phi})\\
+$c$, $z(x)$, $r(x)$ & a fitted translate, the fitted point $\Pi_{c+K}x$, the residual $x-z(x)$ (Section~\ref{sec:intro}, Lemma~\ref{lem:fit})\\
+$f_c$, $f_0$ & the extremal function~\eqref{eq:f0}, and its form for $c=0$ (Theorem~A, Section~\ref{sec:prelim})\\
+$w_K$, $D$ & the width function and the constant width (Section~\ref{sec:intro}, Section~\ref{sec:classification})\\
+$F_K(r)$ & the points of $K$ maximising $k\cdot r$ (Section~\ref{sec:prelim})\\
+$G$, $F$, $M$, $C^{1,1}$ & in the related work: a vector field, a convex function extending the data, the Lipschitz
+bound of its gradient, and the class of functions with Lipschitz gradient (Section~\ref{sec:intro})\\
+$g$, $g_i$, $\partial g$ & a convex (in (F5) concave) function, the functions of a maximum, the subdifferential
+(facts (F3), (F5))\\
+$H$, $\sigma$, $H^*$ & a strongly convex function, its modulus, and its convex conjugate (fact (F4))\\
+$\nu$ & a probability measure in Jensen's inequality (fact (F5))\\
+$R_K$ & $\max_{k\in K}|k|$ (Lemma~\ref{lem:basic})\\
+$\tau$ & the constant of Lemma~\ref{lem:nearface}\\
+$l$, $x_*$, $b$, $\delta$, $H_\delta$, $f_\delta$ & data of the construction in the proof of Theorem~B (Section~\ref{sec:strict})\\
+$s(u)$, $\ell_u$ & the support point in direction $u$ of a body of constant width and the line $s(u)+\R u$ (equation~\eqref{eq:width}, Lemma~\ref{lem:lines})\\
+$E$, $\pi$, $E^\perp$ & a linear subspace, the orthogonal projection onto it, its complement (Section~\ref{sec:classification})\\
+$T$, $P_\eta$ & a simplex in $E$ and the thin prism over it (Lemma~\ref{lem:prism})\\
+$B$, $\Lambda$, $N$ & the closed unit ball, and the affine map $E\to E^\perp$ and its linear part (proof of
+Lemma~\ref{lem:prism})\\
+$Q_G$ & the quadratic form of a positive definite matrix $G$ (Remark~\ref{rem:metric})\\
+$w_0$ & the centre of one of the disks of the lens (Example~\ref{ex:lens})\\
+$\lambda_i$, $\kappa$ & the weights of the atoms and the scaling of the quadratic part in Lemma~\ref{lem:prism}\\
+$a$, $b$, $q$ & the endpoints of a segment in $\partial K$ and a point of the opposite face
+(Proposition~\ref{prop:flat})\\
+$u$, $v$ & unit vectors, as in the width $w_K(u)$ and the lines $\ell_u$, $\ell_v$ (Section~\ref{sec:classification})\\
+$\beta$ & the cubic profile of the bump $b(r)=\beta(|r|)$ (Sections~\ref{sec:strict} and~\ref{sec:lens})\\
+\bottomrule
+\end{tabular}
+
+\begin{thebibliography}{99}
+\bibitem{AzagraMudarra2017}
+D.~Azagra and C.~Mudarra, \emph{An extension theorem for convex functions of class $C^{1,1}$ on Hilbert spaces}, J.\
+Math.\ Anal.\ Appl.\ \textbf{446} (2017), no.~2, 1167--1182.
+\bibitem{BauschkeCombettes2017}
+H.~H.~Bauschke and P.~L.~Combettes, \emph{Convex Analysis and Monotone Operator Theory in Hilbert Spaces}, 2nd ed.,
+CMS Books in Mathematics, Springer, Cham, 2017.
+\bibitem{DHLL2018}
+A.~Daniilidis, M.~Haddou, E.~Le Gruyer and O.~Ley, \emph{Explicit formulas for $C^{1,1}$ Glaeser--Whitney extensions
+of 1-Taylor fields in Hilbert spaces}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{146} (2018), no.~10, 4487--4495.
+\bibitem{HUL2001}
+J.-B.~Hiriart-Urruty and C.~Lemar\'echal, \emph{Fundamentals of Convex Analysis}, Grundlehren Text Editions,
+Springer, Berlin, 2001.
+\bibitem{Huber1964}
+P.~J.~Huber, \emph{Robust estimation of a location parameter}, Ann.\ Math.\ Statist.\ \textbf{35} (1964), no.~1,
+73--101.
+\bibitem{LiaoBerg2019}
+J.~G.~Liao and A.~Berg, \emph{Sharpening Jensen's inequality}, Amer.\ Statist.\ \textbf{73} (2019), no.~3, 278--281.
+\bibitem{MMO2019}
+H.~Martini, L.~Montejano and D.~Oliveros, \emph{Bodies of Constant Width: An Introduction to Convex Geometry with
+Applications}, Birkh\"auser, Cham, 2019.
+\bibitem{Rockafellar1970}
+R.~T.~Rockafellar, \emph{Convex Analysis}, Princeton University Press, Princeton, NJ, 1970.
+\bibitem{Schneider2014}
+R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Encyclopedia of Mathematics and its
+Applications 151, Cambridge University Press, Cambridge, 2014.
+\bibitem{TaylorHendrickxGlineur2017}
+A.~B.~Taylor, J.~M.~Hendrickx and F.~Glineur, \emph{Smooth strongly convex interpolation and exact worst-case
+performance of first-order methods}, Math.\ Program.\ \textbf{161} (2017), no.~1--2, 307--345.
+\bibitem{TaylorHendrickxGlineur2017b}
+A.~B.~Taylor, J.~M.~Hendrickx and F.~Glineur, \emph{Exact worst-case performance of first-order methods for
+composite convex optimization}, SIAM J.\ Optim.\ \textbf{27} (2017), no.~3, 1283--1313.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}

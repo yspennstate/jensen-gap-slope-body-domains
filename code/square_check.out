@@ -1,0 +1,8 @@
+mean (Fraction(0, 1), Fraction(0, 1)) variance 55/8 mean residual (Fraction(0, 1), Fraction(0, 1)) mean squared residual 19/8
+J = 9/4 ; f0 at sites [Fraction(2, 1), Fraction(3, 1), Fraction(2, 1)] f0(mean) 0 gap of f0 9/4
+hull of P_0: [(Fraction(-5, 2), Fraction(0, 1)), (Fraction(2, 1), Fraction(-1, 1)), (Fraction(3, 1), Fraction(-1, 1)), (Fraction(2, 1), Fraction(1, 1))]
+fitted point (Fraction(1, 1), Fraction(1, 1)) in P_0: False
+fitted point (Fraction(1, 1), Fraction(-1, 1)) in P_0: False
+all exact checks passed
+upper bound on P_0 from the chain: 9/4
+J_{P_0} = J = 9/4 with both fitted points of the right-hand atoms outside P_0
